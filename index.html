@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Component</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .container {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* ─── Testimonial ─────────────────────────────────── */
+    .testimonial {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .testimonial__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .testimonial__avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .testimonial__quote {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #1a1a1a;
+      font-style: italic;
+    }
+
+    .testimonial__quote strong {
+      font-style: normal;
+    }
+
+    .testimonial__footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .testimonial__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .testimonial__stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    .testimonial__stars span {
+      font-size: 14px;
+      color: #f5a623;
+    }
+
+    /* ─── Accordion ───────────────────────────────────── */
+    .accordion {
+      padding: 4px 0;
+    }
+
+    .accordion__item {
+      border-bottom: 1px solid #efefef;
+    }
+
+    .accordion__item:last-child {
+      border-bottom: none;
+    }
+
+    .accordion__trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion__trigger:hover {
+      background: #fafafa;
+    }
+
+    .accordion__icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .accordion__label {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .accordion__chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #555;
+      transition: transform 0.25s ease;
+    }
+
+    .accordion__item.is-open .accordion__chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion__panel {
+      display: none;
+      padding: 0 20px 16px 52px;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .accordion__item.is-open .accordion__panel {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Testimonial -->
+    <div class="testimonial">
+      <div class="testimonial__header">
+        <img
+          class="testimonial__avatar"
+          src="https://i.pravatar.cc/104?img=47"
+          alt="Andrea C."
+        />
+        <p class="testimonial__quote">
+          "I honestly didn't think makeup could do THIS. It smooths my dry, uneven skin and doesn't settle into lines. I even got a compliment from my husband — that never happens!"
+        </p>
+      </div>
+      <div class="testimonial__footer">
+        <span class="testimonial__name">Andrea C.</span>
+        <div class="testimonial__stars" aria-label="5 stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion -->
+    <div class="accordion">
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">How It Works</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          Our cushion foundation uses an air-whipped formula that melts into skin, delivering buildable coverage while keeping your complexion looking naturally radiant.
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">What Is a Cushion Foundation?</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          A cushion foundation is a compact-style product that saturates a sponge with liquid foundation, letting you tap on coverage quickly and evenly with the included puff applicator.
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">How to Choose Your Shade?</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          Match the swatch to your jawline in natural light. When in doubt, go one shade lighter — our formula oxidises slightly on skin within the first 30 minutes.
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">How To Apply</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          Press and roll the cushion puff across the sponge, then pat — don't drag — onto skin starting from the centre of the face outward. Build coverage as desired.
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">Ingredients</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          Water, Cyclopentasiloxane, Dimethicone, Titanium Dioxide, Hyaluronic Acid, Niacinamide, SPF 30 UV filters. Free from parabens, sulfates, and artificial fragrance.
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#1a1a2e"/>
+            <polyline points="6,12 10,16 18,8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="accordion__label">Shipping Information</span>
+          <svg class="accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="accordion__panel">
+          Free standard shipping on orders over $40. Express and next-day options available at checkout. International shipping to 30+ countries.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.accordion__trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion__item');
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all
+        document.querySelectorAll('.accordion__item.is-open').forEach(open => {
+          open.classList.remove('is-open');
+          open.querySelector('.accordion__trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
